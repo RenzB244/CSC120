@@ -1,6 +1,5 @@
 import { useState, useEffect } from 'react';
 import { Button } from './ui/button';
-import { Calendar } from './ui/calendar';
 import { Card } from './ui/card';
 import { Home, ChevronRight } from 'lucide-react';
 import { Sidebar } from './Sidebar';
@@ -32,7 +31,6 @@ interface UserProfile {
 }
 
 export function LearnerDashboard({ onNavigate, onLogout, userProfile }: LearnerDashboardProps) {
-  const [date, setDate] = useState<Date | undefined>(new Date());
   const [sessions, setSessions] = useState<Session[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -117,28 +115,6 @@ export function LearnerDashboard({ onNavigate, onLogout, userProfile }: LearnerD
                     ))}
                   </div>
                 )}
-              </div>
-
-              {/* Calendar Preview */}
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <h2 className="text-foreground">Schedule</h2>
-                  <Button
-                    variant="outline"
-                    onClick={() => onNavigate('schedule')}
-                  >
-                    View Full Schedule
-                  </Button>
-                </div>
-                
-                <Card className="bg-card border-border p-6">
-                  <Calendar
-                    mode="single"
-                    selected={date}
-                    onSelect={setDate}
-                    className="bg-card rounded-lg"
-                  />
-                </Card>
               </div>
 
               {/* Quick Actions */}

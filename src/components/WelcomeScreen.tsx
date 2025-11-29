@@ -303,9 +303,11 @@ export function WelcomeScreen({ onLogin }: WelcomeScreenProps) {
                     required
                   />
                   {credentialFile && (
-                    <div className="mt-2 text-muted-foreground">
-                      <Upload className="inline-block mr-2" />
-                      {credentialFile.name}
+                    <div className="mt-2 text-muted-foreground text-sm">
+                      <div className="flex items-start gap-2">
+                        <Upload className="w-4 h-4 mt-0.5 flex-shrink-0" />
+                        <span className="break-words break-all min-w-0 flex-1">{credentialFile.name}</span>
+                      </div>
                     </div>
                   )}
                 </div>
